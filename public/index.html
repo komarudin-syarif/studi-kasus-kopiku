@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kopiku</title>
+<style>body{font-family:system-ui,sans-serif;max-width:560px;margin:0 auto;padding:16px}li{margin:6px 0}button{margin-left:8px}</style>
+</head>
+<body>
+<h1>Kopiku</h1>
+<h2>Menu</h2>
+<ul id="menu"></ul>
+<h2>Keranjang</h2>
+<div id="keranjang">Kosong</div>
+<p><input id="kode" placeholder="Kode promo"><button id="pakai">Pakai</button></p>
+<script>
+const ID = "demo";
+const rp = (n) => "Rp" + n.toLocaleString("id-ID");
+async function tampil(k) {
+  document.getElementById("keranjang").innerHTML = k.item.length
+    ? `${k.item.map((i) => `${i.id} × ${i.jumlah}`).join("<br>")}<br>Subtotal ${rp(k.subtotal)} · Diskon ${rp(k.diskon)} · <b>Total ${rp(k.total)}</b>`
+    : "Kosong";
+}
+async function kirim(url, data) {
+  const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+  const j = await r.json();
+  if (!r.ok) return alert(j.pesan);
+  tampil(j);
+}
+fetch("/api/menu").then((r) => r.json()).then((menu) => {
+  document.getElementById("menu").innerHTML = menu
+    .map((m) => `<li>${m.nama} — ${rp(m.harga)}<button data-id="${m.id}">Tambah</button></li>`).join("");
+  document.querySelectorAll("#menu button").forEach((b) =>
+    b.addEventListener("click", () => kirim(`/api/keranjang/${ID}/item`, { idMenu: b.dataset.id })));
+});
+document.getElementById("pakai").addEventListener("click", () =>
+  kirim(`/api/keranjang/${ID}/promo`, { kode: document.getElementById("kode").value }));
+fetch(`/api/keranjang/${ID}`).then((r) => r.json()).then(tampil);
+</script>
+</body>
+</html>

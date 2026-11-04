@@ -1,0 +1,26 @@
+const menu = require("./data/menu");
+
+const keranjang = new Map(); // idKeranjang -> { item: [{id, jumlah}], promo: [kode] }
+
+function ambil(idKeranjang) {
+  if (!keranjang.has(idKeranjang)) keranjang.set(idKeranjang, { item: [], promo: [] });
+  return keranjang.get(idKeranjang);
+}
+
+function tambahItem(idKeranjang, idMenu, jumlah = 1) {
+  const produk = menu.find((m) => m.id === idMenu);
+  if (!produk) throw new Error("Menu tidak ditemukan");
+  const k = ambil(idKeranjang);
+  const ada = k.item.find((i) => i.id === idMenu);
+  if (ada) ada.jumlah += jumlah;
+  else k.item.push({ id: idMenu, jumlah });
+  return ringkasan(idKeranjang);
+}
+
+function ringkasan(idKeranjang) {
+  const k = ambil(idKeranjang);
+  const subtotal = k.item.reduce((jml, i) => jml + menu.find((m) => m.id === i.id).harga * i.jumlah, 0);
+  return { item: k.item, subtotal, total: subtotal };
+}
+
+module.exports = { tambahItem, ringkasan };
