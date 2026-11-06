@@ -20,5 +20,13 @@ app.post("/api/keranjang/:id/item", (req, res) => {
   }
 });
 
+app.post("/api/keranjang/:id/promo", (req, res) => {
+  try {
+    res.json(keranjang.pakaiPromo(req.params.id, req.body.kode));
+  } catch (e) {
+    res.status(400).json({ pesan: e.message });
+  }
+});
+
 const port = process.env.PORT || 3000;
 app.listen(port, () => console.log(`Kopiku jalan di http://localhost:${port}`));
