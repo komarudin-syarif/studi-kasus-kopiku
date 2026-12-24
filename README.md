@@ -1,5 +1,7 @@
 # Kopiku — aplikasi pemesanan kopi (studi kasus)
 
+Repo latihan fiktif untuk kasus BuktiKarya ETL-KASUS-002. Semua orang dan data di sini rekaan. Kunci di riwayat commit sengaja dibuat palsu untuk latihan pemindaian rahasia; bukan kebocoran.
+
 > Kasus fiktif untuk latihan. Orang, usaha dan data di sini rekaan.
 
 PT Rasa Digital membangun Kopiku untuk 12 kedai mitra. Tim: Pak Hendra (CTO), P1 (backend), P2 (frontend), dan
